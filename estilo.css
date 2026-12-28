@@ -122,7 +122,7 @@ th { color: var(--tinta2); font-weight: 600; }
 .alcance { margin-top: 36px; }
 
 .miniatura img { display: block; width: 100%; height: auto; border: 1px solid var(--linea); border-radius: 10px; }
-.miniatura:hover img { border-color: var(--acento); }
+a.miniatura:hover img { border-color: var(--acento); }
 .lista span { display: block; }
 .lista details { grid-column: 1 / -1; min-width: 0; margin-top: 8px; }
 .lista summary { cursor: pointer; color: var(--acento); font-weight: 600; }
