@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Emanuel Robles Ayala | Analista de Datos y BI</title>
 <meta name="description" content="Portafolio de Emanuel Robles Ayala, Analista de Datos e Ingeniero en Computación. Intranet empresarial, Business Intelligence y forecast.">
-<link rel="stylesheet" href="estilo.css">
-<link rel="stylesheet" href="metro/metro.css">
+<link rel="stylesheet" href="estilo.css?v=5cd7d267">
+<link rel="stylesheet" href="metro/metro.css?v=77709b49">
 </head>
 <body>
 <header class="barra"><div class="ancho">
@@ -85,7 +85,7 @@
   <h2>Otros proyectos</h2>
   <ul class="lista">
     <li id="metro-cdmx">
-      <a class="miniatura" href="https://github.com/ELRAE011/PrediccionMetro"><img src="img/metro.svg" width="250" height="140" alt="Gráfica de afluencia real y pronóstico del Metro"></a>
+      <a class="miniatura" href="https://github.com/ELRAE011/PrediccionMetro"><img src="img/metro.svg?v=aa485786" width="250" height="140" alt="Gráfica de afluencia real y pronóstico del Metro"></a>
       <div><strong><a href="https://github.com/ELRAE011/PrediccionMetro">Predicción de afluencia del Metro CDMX</a></strong><span>Pronóstico diario de 12 líneas y 195 estaciones con datos abiertos, Python y scikit-learn. Nació como proyecto en equipo. <a href="metro/index.html">Ver análisis completo</a></span></div>
       <details id="probar-metro"><summary>Probar el pronóstico aquí</summary><div id="metro"></div><p class="nota">Datos: <a href="https://datos.cdmx.gob.mx/dataset/afluencia-diaria-del-metro-cdmx">Portal de Datos Abiertos de la CDMX</a>, CC BY 4.0. Sitio no oficial.</p></details>
     </li>
@@ -110,20 +110,20 @@
   <p>¿Quieres platicar sobre un proyecto de datos? Escríbeme.</p>
   <div class="acciones"><a class="boton lleno" href="mailto:erayala15@gmail.com">erayala15@gmail.com</a><a class="boton" href="https://github.com/ELRAE011">github.com/ELRAE011</a></div>
 </div></footer>
-<script src="js/datos-ventas.js"></script>
-<script src="js/api.js"></script>
-<script src="js/graficas.js"></script>
-<script src="js/modulos.js"></script>
-<script src="js/demo.js"></script>
-<script src="js/red.js"></script>
+<script src="js/datos-ventas.js?v=3f15fd1b"></script>
+<script src="js/api.js?v=48e586b0"></script>
+<script src="js/graficas.js?v=bde20d7d"></script>
+<script src="js/modulos.js?v=80f596eb"></script>
+<script src="js/demo.js?v=382b5fbc"></script>
+<script src="js/red.js?v=1f68c9b6"></script>
 <script>
 // El pronóstico se carga solo cuando alguien lo abre
 document.getElementById("probar-metro").addEventListener("toggle", () => {
-  for (const archivo of ["metro/datos.js", "metro/metro.js"]) {
+  for (const archivo of ["metro/datos.js?v=f0fd6a2e", "metro/metro.js?v=4ab5ea09"]) {
     const guion = document.createElement("script");
     guion.src = archivo;
     guion.async = false;
-    if (archivo.endsWith("metro.js")) guion.onload = () => montarMetro(document.getElementById("metro"));
+    if (archivo.includes("metro.js")) guion.onload = () => montarMetro(document.getElementById("metro"));
     document.body.append(guion);
   }
 }, { once: true });
