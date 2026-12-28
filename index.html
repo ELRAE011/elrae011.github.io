@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Emanuel Robles Ayala | Analista de Datos y BI</title>
 <meta name="description" content="Portafolio de Emanuel Robles Ayala, Analista de Datos e Ingeniero en Computación. Intranet empresarial, Business Intelligence y forecast.">
-<link rel="stylesheet" href="estilo.css?v=5cd7d267">
+<link rel="stylesheet" href="estilo.css?v=ba591459">
 <link rel="stylesheet" href="metro/metro.css?v=77709b49">
 </head>
 <body>
@@ -93,8 +93,30 @@
       <a class="miniatura" href="https://github.com/ELRAE011/ventas-pronostico"><img src="img/ventas.svg?v=bfe59920" width="250" height="140" alt="Gráfica de ventas mensuales y pronóstico"></a>
       <div><strong><a href="https://github.com/ELRAE011/ventas-pronostico">Ventas y pronóstico</a></strong><span>Compara tres métodos de forecast y elige el de menor error. Python, pandas y SQL, con datos inventados. <a href="ventas/index.html">Ver tablero</a></span></div>
     </li>
-    <li><strong><a href="https://github.com/ELRAE011/Proyecto-Triggers">Auditoría con triggers</a></strong><span>Registro automático de cambios en una base de datos MariaDB. Proyecto en equipo.</span></li>
-    <li><strong><a href="https://github.com/ELRAE011/Conexion-RFID-RC522-Con-RaspBerry-Pi-Pico-W-">Lector RFID</a></strong><span>Comunicación por sockets entre una Raspberry Pi Pico W con MicroPython y una aplicación en Java.</span></li>
+  </ul>
+  <h3 class="alcance">Mis raíces</h3>
+  <p class="tecnica">Proyectos de la universidad, de 2023. Aquí empecé a trabajar con datos y a conectar sistemas.</p>
+  <ul class="lista">
+    <li>
+      <a class="miniatura" href="https://github.com/ELRAE011/Conexion-RFID-RC522-Con-RaspBerry-Pi-Pico-W-"><img src="img/rfid.svg?v=bd5fb187" width="250" height="140" alt="Diagrama de una tarjeta, un microcontrolador y una computadora"></a>
+      <div><strong><a href="https://github.com/ELRAE011/Conexion-RFID-RC522-Con-RaspBerry-Pi-Pico-W-">Lector de tarjetas RFID</a></strong><span>Lee una tarjeta con una Raspberry Pi Pico W y envía su número por wifi a una aplicación en Java.</span></div>
+      <details><summary>Ver cómo funciona</summary><ol class="flujo">
+        <li><strong>Tarjeta</strong><span>Se acerca al lector</span></li>
+        <li><strong>Lector RC522</strong><span>Obtiene el número único de la tarjeta</span></li>
+        <li><strong>Raspberry Pi Pico W</strong><span>Lo recibe en MicroPython y lo envía por wifi</span></li>
+        <li><strong>Aplicación Java</strong><span>Lo recibe por un socket y lo muestra</span></li>
+      </ol><p class="nota">Es la base de un control de acceso o de asistencia.</p></details>
+    </li>
+    <li>
+      <a class="miniatura" href="https://github.com/ELRAE011/Proyecto-Triggers"><img src="img/triggers.svg?v=25032a74" width="250" height="140" alt="Diagrama de una tabla que registra sus cambios en otra"></a>
+      <div><strong><a href="https://github.com/ELRAE011/Proyecto-Triggers">Auditoría con triggers</a></strong><span>La base de datos anota sola cada cambio: quién lo hizo, cuándo, y el valor anterior y el nuevo. MariaDB, en equipo.</span></div>
+      <details><summary>Ver cómo funciona</summary><ol class="flujo">
+        <li><strong>Cambio</strong><span>Alguien agrega, modifica o elimina un registro</span></li>
+        <li><strong>Trigger</strong><span>Se activa solo en ese momento</span></li>
+        <li><strong>Tabla de auditoría</strong><span>Guarda usuario, fecha y acción</span></li>
+        <li><strong>Consulta</strong><span>Muestra qué cambió y quién lo hizo</span></li>
+      </ol><p class="nota">Son 7 tablas y 21 triggers: tres por tabla.</p></details>
+    </li>
   </ul>
 </section>
 

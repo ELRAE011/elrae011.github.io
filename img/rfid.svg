@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 140">
+<style>.f{fill:#fff}.g{fill:none;stroke:#52605d;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.a{fill:none;stroke:#257de0;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.b{fill:#f47230}.s{fill:#257de0}.l{fill:#dde3e1}
+@media (prefers-color-scheme:dark){.f{fill:#161e1c}.g{stroke:#a3b1ad}.a{stroke:#338ced}.b{fill:#e76624}.s{fill:#338ced}.l{fill:#2b3734}}</style>
+<rect class="f" width="250" height="140"/>
+<rect class="g" x="18" y="52" width="46" height="34" rx="5"/><rect class="b" x="25" y="60" width="11" height="9" rx="2"/><path class="g" d="M25 78h22"/>
+<path class="a" d="M72 60q7 9 0 18M80 54q12 15 0 30"/>
+<rect class="g" x="99" y="46" width="51" height="48" rx="5"/><path class="g" d="M108 46v-7M108 94v7"/><path class="g" d="M119 46v-7M119 94v7"/><path class="g" d="M130 46v-7M130 94v7"/><path class="g" d="M141 46v-7M141 94v7"/><rect class="s" x="114" y="60" width="21" height="20" rx="3"/>
+<path class="a" stroke-dasharray="1 7" d="M160 70h20"/>
+<rect class="g" x="188" y="46" width="46" height="34" rx="4"/><path class="g" d="M182 90h58"/><path class="a" d="M196 57h18M196 67h28"/></svg>

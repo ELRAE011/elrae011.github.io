@@ -126,6 +126,9 @@ th { color: var(--tinta2); font-weight: 600; }
 .lista span { display: block; }
 .lista details { grid-column: 1 / -1; min-width: 0; margin-top: 8px; }
 .lista summary { cursor: pointer; color: var(--acento); font-weight: 600; }
+.lista .flujo { margin: 16px 0 12px; }
+.lista .flujo li { display: block; padding: 16px; border: 1px solid var(--linea); }
+.tecnica { color: var(--tinta2); margin-top: 6px; }
 .lista .metro { margin: 14px 0 10px; }
 .lista .metro span { color: inherit; }
 .lista .metro .datos span { color: var(--tinta2); }
