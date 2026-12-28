@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ventas y pronóstico (datos inventados)</title>
+<style>
+:root{color-scheme:light;--fondo:#f5f6f7;--sup:#fff;--tinta:#191919;--tinta2:#5f5f5f;--linea:#e4e4e4;--s1:#257de0;--s2:#f47230;--aviso:#fff3d6;--aviso-b:#e0b04a}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--fondo:#101010;--sup:#191919;--tinta:#efefef;--tinta2:#a6a6a6;--linea:#333;--s1:#338ced;--s2:#e76624;--aviso:#33290f;--aviso-b:#8a6a1e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.5 system-ui,"Noto Sans",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:1.75rem;line-height:1.2;margin:0 0 6px}h2{font-size:1.1rem;margin:0}
+p{margin:0}.gris{color:var(--tinta2)}
+.aviso{background:var(--aviso);border:1px solid var(--aviso-b);border-radius:8px;padding:12px 14px;margin:18px 0 24px}
+.panel{background:var(--sup);border:1px solid var(--linea);border-radius:10px;padding:18px;min-width:0}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0 4px;font-size:.88rem;color:var(--tinta2)}
+.leyenda i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
+.filtro{display:flex;align-items:center;gap:10px;margin:30px 0 14px}
+select{font:inherit;color:inherit;background:var(--sup);border:1px solid var(--tinta2);border-radius:7px;padding:6px 10px}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:14px}
+.cifras strong{display:block;font-size:1.7rem;font-weight:600;line-height:1.25}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px}
+svg{display:block;width:100%;overflow:visible}svg text{font-size:12.5px;fill:var(--tinta2)}svg text.v{fill:var(--tinta)}
+[tabindex]:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+details{margin-top:12px;font-size:.9rem}summary{cursor:pointer;color:var(--tinta2)}
+.tabla{max-height:300px;overflow:auto;margin-top:8px}table{border-collapse:collapse;width:100%}
+th,td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--linea);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+#globo{position:fixed;pointer-events:none;background:var(--sup);border:1px solid var(--linea);border-radius:8px;box-shadow:0 4px 14px #0003;padding:8px 11px;font-size:.87rem;display:none;z-index:5;max-width:240px}
+#globo b{margin-right:6px}#globo i{display:inline-block;width:12px;height:3px;margin-right:7px;vertical-align:middle}
+.barra:hover rect.m,.barra:focus rect.m{filter:brightness(1.12)}
+</style>
+</head>
+<body>
+<main>
+<h1>Ventas y pronóstico</h1>
+<p class="gris">Proyecto de práctica de Emanuel Robles Ayala, hecho con Python y SQL.</p>
+<p class="aviso"><strong>Datos inventados.</strong> La tienda, los productos, las zonas y las cantidades no existen. Los generó un programa y no representan a ninguna empresa.</p>
+
+<section class="panel">
+<h2>Ventas por mes y pronóstico</h2>
+<p class="gris" id="explica"></p>
+<div class="leyenda"><span><i style="background:var(--s1)"></i>Ventas</span><span><i style="background:var(--s2)"></i>Pronóstico</span></div>
+<div id="meses"></div>
+<details><summary>Ver como tabla</summary><div class="tabla" id="t-meses"></div></details>
+<details><summary>Cómo se eligió el pronóstico</summary><p class="gris" style="margin-top:8px">Se ocultaron los últimos 6 meses, se pronosticaron con tres métodos y se eligió el de menor error. Como el mismo periodo sirvió para elegir y para medir, el error real podría ser mayor.</p><div class="tabla" id="t-metodos"></div></details>
+</section>
+
+<div class="filtro"><label for="anio">Año</label><select id="anio"></select></div>
+<div class="cifras" id="cifras" aria-live="polite"></div>
+<div class="dos">
+<section class="panel"><h2>Ventas por producto</h2><div id="productos"></div></section>
+<section class="panel"><h2>Ventas por zona</h2><div id="zonas"></div></section>
+</div>
+</main>
+<div id="globo" role="status"></div>
+<script>
+const D = {"resumen_por_anio": [{"anio": "2024", "importe": 191206, "num_ventas": 739, "piezas": 2285, "venta_promedio": 258.74, "crecimiento": null}, {"anio": "2025", "importe": 218450, "num_ventas": 857, "piezas": 2519, "venta_promedio": 254.9, "crecimiento": 14.2}, {"anio": "2026", "importe": 240683, "num_ventas": 944, "piezas": 2868, "venta_promedio": 254.96, "crecimiento": 10.2}], "ventas_por_producto": [{"anio": "2024", "nombre": "Café Cometa", "importe": 69000}, {"anio": "2024", "nombre": "Taza Unicornio", "importe": 31200}, {"anio": "2024", "nombre": "Té Dragón Azul", "importe": 24395}, {"anio": "2024", "nombre": "Galletas Marcianas", "importe": 23535}, {"anio": "2024", "nombre": "Libreta Invisible", "importe": 19570}, {"anio": "2024", "nombre": "Papas Volcán", "importe": 13566}, {"anio": "2024", "nombre": "Calcetines Turbo", "importe": 9940}, {"anio": "2025", "nombre": "Café Cometa", "importe": 73320}, {"anio": "2025", "nombre": "Taza Unicornio", "importe": 51360}, {"anio": "2025", "nombre": "Té Dragón Azul", "importe": 29240}, {"anio": "2025", "nombre": "Galletas Marcianas", "importe": 24480}, {"anio": "2025", "nombre": "Papas Volcán", "importe": 14820}, {"anio": "2025", "nombre": "Libreta Invisible", "importe": 13680}, {"anio": "2025", "nombre": "Calcetines Turbo", "importe": 11550}, {"anio": "2026", "nombre": "Café Cometa", "importe": 84720}, {"anio": "2026", "nombre": "Taza Unicornio", "importe": 43680}, {"anio": "2026", "nombre": "Té Dragón Azul", "importe": 32640}, {"anio": "2026", "nombre": "Galletas Marcianas", "importe": 28575}, {"anio": "2026", "nombre": "Libreta Invisible", "importe": 20520}, {"anio": "2026", "nombre": "Papas Volcán", "importe": 18088}, {"anio": "2026", "nombre": "Calcetines Turbo", "importe": 12460}], "ventas_por_zona": [{"anio": "2024", "nombre": "Centro Imaginario", "importe": 75257}, {"anio": "2024", "nombre": "Norte Imaginario", "importe": 69228}, {"anio": "2024", "nombre": "Sur Imaginario", "importe": 46721}, {"anio": "2025", "nombre": "Centro Imaginario", "importe": 90078}, {"anio": "2025", "nombre": "Norte Imaginario", "importe": 75591}, {"anio": "2025", "nombre": "Sur Imaginario", "importe": 52781}, {"anio": "2026", "nombre": "Centro Imaginario", "importe": 94675}, {"anio": "2026", "nombre": "Norte Imaginario", "importe": 87840}, {"anio": "2026", "nombre": "Sur Imaginario", "importe": 58168}], "ventas_por_mes": [{"mes": "2024-01", "importe": 11425}, {"mes": "2024-02", "importe": 12688}, {"mes": "2024-03", "importe": 14368}, {"mes": "2024-04", "importe": 14628}, {"mes": "2024-05", "importe": 14758}, {"mes": "2024-06", "importe": 12120}, {"mes": "2024-07", "importe": 13858}, {"mes": "2024-08", "importe": 17236}, {"mes": "2024-09", "importe": 15932}, {"mes": "2024-10", "importe": 19165}, {"mes": "2024-11", "importe": 20861}, {"mes": "2024-12", "importe": 24167}, {"mes": "2025-01", "importe": 13606}, {"mes": "2025-02", "importe": 13860}, {"mes": "2025-03", "importe": 16453}, {"mes": "2025-04", "importe": 14814}, {"mes": "2025-05", "importe": 17922}, {"mes": "2025-06", "importe": 18541}, {"mes": "2025-07", "importe": 19405}, {"mes": "2025-08", "importe": 17429}, {"mes": "2025-09", "importe": 20047}, {"mes": "2025-10", "importe": 18964}, {"mes": "2025-11", "importe": 19759}, {"mes": "2025-12", "importe": 27650}, {"mes": "2026-01", "importe": 16046}, {"mes": "2026-02", "importe": 19448}, {"mes": "2026-03", "importe": 18424}, {"mes": "2026-04", "importe": 16765}, {"mes": "2026-05", "importe": 21773}, {"mes": "2026-06", "importe": 15533}, {"mes": "2026-07", "importe": 19866}, {"mes": "2026-08", "importe": 20783}, {"mes": "2026-09", "importe": 19542}, {"mes": "2026-10", "importe": 22820}, {"mes": "2026-11", "importe": 23303}, {"mes": "2026-12", "importe": 26380}], "pronostico": {"mejor": "Tendencia y temporada", "errores": {"Promedio de 3 meses": 17.6, "Mismo mes del año anterior": 9.7, "Tendencia y temporada": 6.5}, "prueba": [{"mes": "2026-07", "importe": 20063}, {"mes": "2026-08", "importe": 21106}, {"mes": "2026-09", "importe": 21693}, {"mes": "2026-10", "importe": 23134}, {"mes": "2026-11", "importe": 24632}, {"mes": "2026-12", "importe": 31158}], "futuro": [{"mes": "2027-01", "importe": 17039}, {"mes": "2027-02", "importe": 18965}, {"mes": "2027-03", "importe": 20417}, {"mes": "2027-04", "importe": 19206}, {"mes": "2027-05", "importe": 22359}, {"mes": "2027-06", "importe": 19037}]}};
+const $ = id => document.getElementById(id);
+const pesos = n => "$" + Math.round(n).toLocaleString("es-MX");
+const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const mesCorto = m => MESES[+m.slice(5) - 1] + " " + m.slice(0, 4);
+
+function el(tipo, atributos = {}, texto) {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tipo);
+  for (const k in atributos) e.setAttribute(k, atributos[k]);
+  if (texto != null) e.textContent = texto;
+  return e;
+}
+function tabla(destino, titulos, filas) {
+  const t = document.createElement("table");
+  [titulos, ...filas].forEach((fila, i) => {
+    const tr = t.insertRow();
+    fila.forEach(c => { const x = document.createElement(i ? "td" : "th"); x.textContent = c; tr.append(x); });
+  });
+  destino.replaceChildren(t);
+}
+function globo(x, y, titulo, filas) {
+  const g = $("globo"), t = document.createElement("div");
+  t.textContent = titulo; t.className = "gris"; g.replaceChildren(t);
+  for (const [valor, nombre, color] of filas) {
+    const f = document.createElement("div"), b = document.createElement("b"), i = document.createElement("i");
+    i.style.background = color; b.textContent = valor; f.append(i, b, nombre); g.append(f);
+  }
+  g.style.display = "block";
+  g.style.left = Math.max(8, Math.min(x + 14, innerWidth - g.offsetWidth - 8)) + "px";
+  g.style.top = Math.max(8, y - g.offsetHeight - 12) + "px";
+}
+const sinGlobo = () => $("globo").style.display = "none";
+
+// Une ventas y pronóstico en una sola lista de meses
+const real = new Map(D.ventas_por_mes.map(f => [f.mes, f.importe]));
+const pron = new Map([...D.pronostico.prueba, ...D.pronostico.futuro].map(f => [f.mes, f.importe]));
+const meses = [...new Set([...real.keys(), ...pron.keys()])].sort();
+
+function dibujarMeses() {
+  const caja = $("meses"), W = caja.clientWidth, H = 300, izq = 58, der = 14, arr = 12, aba = 30;
+  const max = Math.ceil(Math.max(...real.values(), ...pron.values()) / 10000) * 10000;
+  const X = i => izq + i * (W - izq - der) / (meses.length - 1);
+  const Y = v => H - aba - v / max * (H - arr - aba);
+  const s = el("svg", {height: H, viewBox: `0 0 ${W} ${H}`, tabindex: 0, role: "img",
+    "aria-label": "Ventas por mes y pronóstico. Usa las flechas para recorrer los meses."});
+  for (let v = 0; v <= max; v += 10000) {
+    s.append(el("line", {x1: izq, x2: W - der, y1: Y(v), y2: Y(v), stroke: "var(--linea)"}));
+    s.append(el("text", {x: izq - 8, y: Y(v) + 4, "text-anchor": "end"}, v ? "$" + v / 1000 + " mil" : "$0"));
+  }
+  meses.forEach((m, i) => { if (+m.slice(5) % (W < 560 ? 12 : 6) === 1)
+    s.append(el("text", {x: X(i), y: H - 8, "text-anchor": i || W < 560 ? "middle" : "start"}, W < 560 ? m.slice(0, 4) : mesCorto(m))); });
+  for (const [serie, color] of [[real, "var(--s1)"], [pron, "var(--s2)"]]) {
+    const pts = meses.map((m, i) => serie.has(m) ? [X(i), Y(serie.get(m))] : null).filter(Boolean);
+    s.append(el("polyline", {points: pts.join(" "), fill: "none", stroke: color, "stroke-width": 2,
+      "stroke-linejoin": "round", "stroke-linecap": "round"}));
+    const [fx, fy] = pts.at(-1);
+    s.append(el("circle", {cx: fx, cy: fy, r: 4.5, fill: color, stroke: "var(--sup)", "stroke-width": 2}));
+  }
+  const guia = el("line", {y1: arr, y2: H - aba, stroke: "var(--tinta2)", visibility: "hidden"});
+  s.append(guia, el("rect", {x: izq, y: 0, width: W - izq - der, height: H, fill: "transparent"}));
+  let actual = meses.length - 1;
+  function mostrar(i, y) {
+    actual = Math.max(0, Math.min(meses.length - 1, i));
+    const m = meses[actual], filas = [], r = s.getBoundingClientRect();
+    if (real.has(m)) filas.push([pesos(real.get(m)), "ventas", "var(--s1)"]);
+    if (pron.has(m)) filas.push([pesos(pron.get(m)), "pronóstico", "var(--s2)"]);
+    guia.setAttribute("x1", X(actual)); guia.setAttribute("x2", X(actual)); guia.setAttribute("visibility", "visible");
+    globo(r.left + X(actual), y ?? r.top + 90, mesCorto(m), filas);
+  }
+  const ocultar = () => { guia.setAttribute("visibility", "hidden"); sinGlobo(); };
+  s.addEventListener("pointermove", e => mostrar(Math.round((e.clientX - s.getBoundingClientRect().left - izq) / (W - izq - der) * (meses.length - 1)), e.clientY));
+  s.addEventListener("pointerleave", ocultar); s.addEventListener("blur", ocultar);
+  s.addEventListener("focus", () => { if (s.matches(":focus-visible")) mostrar(actual); });
+  s.addEventListener("keydown", e => { const d = {ArrowLeft: -1, ArrowRight: 1}[e.key]; if (d) { e.preventDefault(); mostrar(actual + d); } });
+  caja.replaceChildren(s);
+}
+
+function dibujarBarras(caja, filas) {
+  const W = caja.clientWidth, alto = 38, izq = 128, der = 78, max = filas[0].importe;
+  const total = filas.reduce((t, f) => t + f.importe, 0);
+  const s = el("svg", {height: filas.length * alto + 8, viewBox: `0 0 ${W} ${filas.length * alto + 8}`});
+  filas.forEach((f, i) => {
+    const y = i * alto + 8, w = Math.max(6, (W - izq - der) * f.importe / max), detalle = (100 * f.importe / total).toFixed(1) + " % del total";
+    const g = el("g", {class: "barra", tabindex: 0, role: "img", "aria-label": `${f.nombre}: ${pesos(f.importe)}, ${detalle}`});
+    g.append(el("rect", {x: 0, y, width: W, height: alto, fill: "transparent"}),
+      el("text", {x: izq - 10, y: y + 24, "text-anchor": "end"}, f.nombre),
+      el("rect", {class: "m", x: izq, y: y + 10, width: w, height: 18, rx: 4, fill: "var(--s1)"}),
+      el("rect", {class: "m", x: izq, y: y + 10, width: 4, height: 18, fill: "var(--s1)"}),
+      el("text", {class: "v", x: izq + w + 8, y: y + 24}, pesos(f.importe)));
+    const ver = (x, yy) => globo(x, yy, f.nombre, [[pesos(f.importe), detalle, "var(--s1)"]]);
+    g.addEventListener("pointermove", e => ver(e.clientX, e.clientY)); g.addEventListener("pointerleave", sinGlobo);
+    g.addEventListener("focus", () => { const r = g.getBoundingClientRect(); if (g.matches(":focus-visible")) ver(r.left + izq, r.top); });
+    g.addEventListener("blur", sinGlobo); s.append(g);
+  });
+  caja.replaceChildren(s);
+}
+
+function porAnio(filas, anio) {
+  const suma = {};
+  filas.filter(f => anio === "todos" || f.anio === anio).forEach(f => suma[f.nombre] = (suma[f.nombre] || 0) + f.importe);
+  return Object.entries(suma).map(([nombre, importe]) => ({nombre, importe})).sort((a, b) => b.importe - a.importe);
+}
+function dibujarFiltrado() {
+  const anio = $("anio").value, r = D.resumen_por_anio.filter(f => anio === "todos" || f.anio === anio);
+  const suma = c => r.reduce((t, f) => t + f[c], 0), cambio = r[0].crecimiento;
+  const cifras = [
+    ["Ventas", pesos(suma("importe")), anio === "todos" ? "2024 a 2026" : cambio == null ? "Primer año, sin comparación" : `${cambio > 0 ? "+" : ""}${cambio} % contra ${anio - 1}`],
+    ["Número de ventas", suma("num_ventas").toLocaleString("es-MX"), suma("piezas").toLocaleString("es-MX") + " piezas"],
+    ["Venta promedio", pesos(suma("importe") / suma("num_ventas")), "por cada venta"]];
+  $("cifras").replaceChildren(...cifras.map(textos => {
+    const d = document.createElement("div"); d.className = "panel";
+    textos.forEach((t, i) => { const e = document.createElement(i === 1 ? "strong" : "span"); e.textContent = t; if (i !== 1) e.className = "gris"; d.append(e); });
+    return d;
+  }));
+  dibujarBarras($("productos"), porAnio(D.ventas_por_producto, anio));
+  dibujarBarras($("zonas"), porAnio(D.ventas_por_zona, anio));
+}
+
+const P = D.pronostico;
+$("explica").textContent = `Método: ${P.mejor.toLowerCase()}. En la prueba de 6 meses se equivocó ${P.errores[P.mejor]} % en promedio.`;
+tabla($("t-meses"), ["Mes", "Ventas", "Pronóstico"], meses.map(m => [mesCorto(m), real.has(m) ? pesos(real.get(m)) : "", pron.has(m) ? pesos(pron.get(m)) : ""]));
+tabla($("t-metodos"), ["Método", "Error promedio"], Object.entries(P.errores).sort((a, b) => a[1] - b[1]).map(([n, e]) => [n, e + " %"]));
+for (const v of ["todos", ...D.resumen_por_anio.map(f => f.anio).reverse()]) $("anio").add(new Option(v === "todos" ? "Todos" : v, v));
+$("anio").addEventListener("change", dibujarFiltrado);
+const dibujar = () => { dibujarMeses(); dibujarFiltrado(); };
+addEventListener("resize", dibujar);
+dibujar();
+</script>
+</body>
+</html>

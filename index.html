@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emanuel Robles Ayala | Analista de Datos y BI</title>
+<meta name="description" content="Portafolio de Emanuel Robles Ayala, Analista de Datos e Ingeniero en Computación. Intranet empresarial, Business Intelligence y forecast.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra"><div class="ancho">
+  <strong>Emanuel Robles Ayala</strong>
+  <nav aria-label="Secciones"><a href="#intranet">Intranet</a><a href="#sistemas">Sistemas</a><a href="#proyectos">Proyectos</a><a href="#experiencia">Experiencia</a><a href="#contacto">Contacto</a></nav>
+</div></header>
+<main>
+<section class="portada ancho">
+  <h1>Convierto los datos de la empresa en decisiones</h1>
+  <p>Soy Analista de Datos e Ingeniero en Computación. Implemento sistemas empresariales, analizo sus datos con Power BI, SQL y Python, y desarrollo aplicaciones internas.</p>
+  <div class="acciones"><a class="boton lleno" href="#intranet">Explorar la intranet</a><a class="boton" href="https://github.com/ELRAE011">Ver GitHub</a></div>
+</section>
+
+<section class="zona ancho" id="intranet">
+  <h2>Intranet empresarial</h2>
+  <p class="entrada">He desarrollado una intranet modular de principio a fin: base de datos, API, interfaz y despliegue. Esta es una demo genérica con algunos módulos comunes, hecha solo para este portafolio. No contiene código, pantallas ni datos de ninguna empresa.</p>
+  <div class="ventana">
+    <div class="cabeza"><span>Demostración con datos inventados</span><span><label for="rol">Ver como</label><select id="rol"></select></span></div>
+    <div class="cuerpo">
+      <nav id="menu" aria-label="Módulos de la intranet"></nav>
+      <div class="central"><h3 id="m-nombre"></h3><p id="m-resumen"></p><div id="contenido"></div></div>
+      <aside class="ficha" aria-label="Detalle del módulo">
+        <h4>Qué incluye</h4><ul id="m-funciones"></ul>
+        <h4>API que consume</h4><ul id="m-apis"></ul>
+        <h4>Últimas peticiones</h4><ul id="registro"></ul>
+      </aside>
+    </div>
+  </div>
+  <ol class="flujo" aria-label="Flujo de los datos">
+    <li><strong>Fuentes</strong><span>Sistemas, bases de datos y archivos</span></li>
+    <li><strong>Datos</strong><span>Limpieza, validación y modelo en SQL</span></li>
+    <li><strong>API REST</strong><span>Python y FastAPI, con permisos por rol</span></li>
+    <li><strong>Interfaz</strong><span>React y TypeScript, adaptada a cada área</span></li>
+  </ol>
+  <h3 class="alcance">Qué resuelve una intranet como esta</h3>
+  <ul class="pilares">
+    <li><strong>Información para decidir</strong><span>Indicadores, reportes y proyecciones a partir de los sistemas de la empresa.</span></li>
+    <li><strong>Trabajo entre áreas</strong><span>Proyectos, solicitudes y avisos en un solo lugar, con responsables y avance.</span></li>
+    <li><strong>Control y seguridad</strong><span>Permisos por rol, registro de cambios y seguimiento de equipos.</span></li>
+    <li><strong>Automatización</strong><span>Conexión entre sistemas, procesos programados y exportación de archivos.</span></li>
+  </ul>
+</section>
+
+<section class="zona ancho" id="sistemas">
+  <h2>Implementación de software empresarial</h2>
+  <p class="entrada">Participo desde TI en la puesta en marcha de los sistemas: requerimientos, preparación de datos, trato con proveedores y soporte.</p>
+  <ul class="pilares">
+    <li><strong>Aspel SAE</strong><span>Ventas, compras, inventarios y facturación. También es la fuente de mis reportes y forecast.</span></li>
+    <li><strong>Aspel PROD</strong><span>Reimplementación del control de la producción.</span></li>
+    <li><strong>Master Web</strong><span>Implementación, preparación de datos y seguimiento de requerimientos.</span></li>
+    <li><strong>Buk</strong><span>Recursos humanos. Respaldo y seguimiento desde TI a la implementación de todos los módulos.</span></li>
+  </ul>
+</section>
+
+<section class="zona ancho" id="infraestructura">
+  <h2>Infraestructura y seguridad</h2>
+  <p class="entrada">La base que mantiene funcionando los sistemas. La modernización de la red fue también mi proyecto de tesis.</p>
+  <ul class="pilares">
+    <li><strong>Cableado y nodos</strong><span>Cableado estructurado y nodos redundantes para reducir interrupciones.</span></li>
+    <li><strong>Seguridad</strong><span>Firewall, redes separadas con VLAN y permisos por usuario.</span></li>
+    <li><strong>Acceso remoto</strong><span>Conexiones VPN para trabajar fuera de la oficina.</span></li>
+    <li><strong>Continuidad</strong><span>Servidores Windows, almacenamiento NAS y respaldos.</span></li>
+  </ul>
+  <p class="nota">Ejemplo genérico de una red redundante. Simula una falla y mira cómo entra el respaldo.</p>
+  <div class="ventana central" id="red"></div>
+</section>
+
+<section class="zona ancho" id="proyectos">
+  <h2>Otros proyectos</h2>
+  <ul class="lista">
+    <li><strong><a href="ventas/index.html">Ventas y pronóstico</a></strong><span>Compara tres métodos de forecast y elige el de menor error. Python, pandas y SQL, con datos inventados. <a href="https://github.com/ELRAE011/ventas-pronostico">Ver código</a></span></li>
+    <li><strong><a href="https://github.com/ELRAE011/PrediccionMetro">Predicción de afluencia del Metro</a></strong><span>Regresión y visualización por línea con Python y scikit-learn. Proyecto en equipo.</span></li>
+    <li><strong><a href="https://github.com/ELRAE011/Proyecto-Triggers">Auditoría con triggers</a></strong><span>Registro automático de cambios en una base de datos MariaDB. Proyecto en equipo.</span></li>
+    <li><strong><a href="https://github.com/ELRAE011/Conexion-RFID-RC522-Con-RaspBerry-Pi-Pico-W-">Lector RFID</a></strong><span>Comunicación por sockets entre una Raspberry Pi Pico W con MicroPython y una aplicación en Java.</span></li>
+  </ul>
+</section>
+
+<section class="zona ancho" id="experiencia">
+  <h2>Experiencia y formación</h2>
+  <ul class="lista">
+    <li><strong>Analista de Datos</strong><span>Empresa farmacéutica, desde mayo de 2026. Power BI, forecast, automatización de reportes del ERP e intranet.</span></li>
+    <li><strong>Auxiliar y trainee de TI</strong><span>Empresa farmacéutica, de junio de 2025 a mayo de 2026. Servidores, red UniFi, cableado estructurado y soporte.</span></li>
+    <li><strong>Programador</strong><span>Desarrollo Ejecutivo BRAJ, de octubre de 2024 a enero de 2025. Sitio en Laravel con citas e integración de WhatsApp.</span></li>
+    <li><strong>Ingeniería en Computación</strong><span>UAEM Valle de Chalco. Titulado, con cédula profesional.</span></li>
+  </ul>
+</section>
+</main>
+<footer id="contacto"><div class="ancho">
+  <h2>Contacto</h2>
+  <p>¿Quieres platicar sobre un proyecto de datos? Escríbeme.</p>
+  <div class="acciones"><a class="boton lleno" href="mailto:erayala15@gmail.com">erayala15@gmail.com</a><a class="boton" href="https://github.com/ELRAE011">github.com/ELRAE011</a></div>
+</div></footer>
+<script src="js/datos-ventas.js"></script>
+<script src="js/api.js"></script>
+<script src="js/graficas.js"></script>
+<script src="js/modulos.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/red.js"></script>
+</body>
+</html>
