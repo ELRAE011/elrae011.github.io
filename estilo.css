@@ -121,7 +121,16 @@ th { color: var(--tinta2); font-weight: 600; }
 
 .alcance { margin-top: 36px; }
 
-.mas { margin: 18px 0 14px; }
+.miniatura img { display: block; width: 100%; height: auto; border: 1px solid var(--linea); border-radius: 10px; }
+.miniatura:hover img { border-color: var(--acento); }
+.lista span { display: block; }
+.lista details { grid-column: 1 / -1; min-width: 0; margin-top: 8px; }
+.lista summary { cursor: pointer; color: var(--acento); font-weight: 600; }
+.lista .metro { margin: 14px 0 10px; }
+.lista .metro span { color: inherit; }
+.lista .metro .datos span { color: var(--tinta2); }
+.lista .metro .clave span { display: flex; }
+.lista .metro li { display: block; padding: 0; border: 0; }
 
 /* Gráficas */
 .leyenda { display: flex; gap: 16px; font-size: .85rem; color: var(--tinta2); margin-bottom: 6px; }
@@ -159,5 +168,6 @@ footer p { color: var(--tinta2); margin: 8px 0 18px; }
   .portada { padding-block: 40px 24px; }
   .zona { padding-block: 32px; }
   .lista li { grid-template-columns: 1fr; }
+  .miniatura { max-width: 250px; }
   .central { padding: 16px 14px; }
 }

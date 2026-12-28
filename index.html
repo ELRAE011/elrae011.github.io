@@ -11,7 +11,7 @@
 <body>
 <header class="barra"><div class="ancho">
   <strong>Emanuel Robles Ayala</strong>
-  <nav aria-label="Secciones"><a href="#intranet">Intranet</a><a href="#metro-cdmx">Metro</a><a href="#sistemas">Sistemas</a><a href="#proyectos">Proyectos</a><a href="#experiencia">Experiencia</a><a href="#contacto">Contacto</a></nav>
+  <nav aria-label="Secciones"><a href="#intranet">Intranet</a><a href="#sistemas">Sistemas</a><a href="#proyectos">Proyectos</a><a href="#experiencia">Experiencia</a><a href="#contacto">Contacto</a></nav>
 </div></header>
 <main>
 <section class="portada ancho">
@@ -21,9 +21,9 @@
   <div class="acciones"><a class="boton lleno" href="https://github.com/ELRAE011">Ver GitHub</a><a class="boton" href="#contacto">Contacto</a></div>
   </div>
   <nav class="indice" aria-label="Proyectos principales">
-    <a href="#metro-cdmx"><strong>Predicción del Metro CDMX</strong><span>Cuánta gente habrá por línea, estación y fecha. Datos abiertos reales.</span></a>
     <a href="#intranet"><strong>Intranet empresarial</strong><span>Demo con reportes, proyectos y permisos por rol.</span></a>
     <a href="ventas/index.html"><strong>Ventas y pronóstico</strong><span>Tres métodos de forecast comparados con Python y SQL.</span></a>
+    <a href="#metro-cdmx"><strong>Predicción del Metro CDMX</strong><span>Cuánta gente habrá por línea, estación y fecha. Datos abiertos reales.</span></a>
   </nav>
 </section>
 
@@ -57,14 +57,6 @@
   </ul>
 </section>
 
-<section class="zona ancho" id="metro-cdmx">
-  <h2>¿Cuánta gente habrá en el Metro?</h2>
-  <p class="entrada">Pronóstico diario de las 12 líneas y 195 estaciones del Metro de la Ciudad de México, con datos abiertos del gobierno. Elige una línea, una estación y una fecha.</p>
-  <div id="metro"></div>
-  <p class="acciones mas"><a class="boton" href="metro/index.html">Ver análisis completo</a><a class="boton" href="https://github.com/ELRAE011/PrediccionMetro">Ver código</a></p>
-  <p class="nota">Datos: <a href="https://datos.cdmx.gob.mx/dataset/afluencia-diaria-del-metro-cdmx">Portal de Datos Abiertos de la CDMX</a>, CC BY 4.0. Sitio no oficial.</p>
-</section>
-
 <section class="zona ancho" id="sistemas">
   <h2>Implementación de software empresarial</h2>
   <p class="entrada">Participo desde TI en la puesta en marcha de los sistemas: requerimientos, preparación de datos, trato con proveedores y soporte.</p>
@@ -92,6 +84,11 @@
 <section class="zona ancho" id="proyectos">
   <h2>Otros proyectos</h2>
   <ul class="lista">
+    <li id="metro-cdmx">
+      <a class="miniatura" href="https://github.com/ELRAE011/PrediccionMetro"><img src="img/metro.svg" width="250" height="140" alt="Gráfica de afluencia real y pronóstico del Metro"></a>
+      <div><strong><a href="https://github.com/ELRAE011/PrediccionMetro">Predicción de afluencia del Metro CDMX</a></strong><span>Pronóstico diario de 12 líneas y 195 estaciones con datos abiertos, Python y scikit-learn. Nació como proyecto en equipo. <a href="metro/index.html">Ver análisis completo</a></span></div>
+      <details id="probar-metro"><summary>Probar el pronóstico aquí</summary><div id="metro"></div><p class="nota">Datos: <a href="https://datos.cdmx.gob.mx/dataset/afluencia-diaria-del-metro-cdmx">Portal de Datos Abiertos de la CDMX</a>, CC BY 4.0. Sitio no oficial.</p></details>
+    </li>
     <li><strong><a href="ventas/index.html">Ventas y pronóstico</a></strong><span>Compara tres métodos de forecast y elige el de menor error. Python, pandas y SQL, con datos inventados. <a href="https://github.com/ELRAE011/ventas-pronostico">Ver código</a></span></li>
     <li><strong><a href="https://github.com/ELRAE011/Proyecto-Triggers">Auditoría con triggers</a></strong><span>Registro automático de cambios en una base de datos MariaDB. Proyecto en equipo.</span></li>
     <li><strong><a href="https://github.com/ELRAE011/Conexion-RFID-RC522-Con-RaspBerry-Pi-Pico-W-">Lector RFID</a></strong><span>Comunicación por sockets entre una Raspberry Pi Pico W con MicroPython y una aplicación en Java.</span></li>
@@ -119,8 +116,17 @@
 <script src="js/modulos.js"></script>
 <script src="js/demo.js"></script>
 <script src="js/red.js"></script>
-<script src="metro/datos.js"></script>
-<script src="metro/metro.js"></script>
-<script>montarMetro(document.getElementById("metro"));</script>
+<script>
+// El pronóstico se carga solo cuando alguien lo abre
+document.getElementById("probar-metro").addEventListener("toggle", () => {
+  for (const archivo of ["metro/datos.js", "metro/metro.js"]) {
+    const guion = document.createElement("script");
+    guion.src = archivo;
+    guion.async = false;
+    if (archivo.endsWith("metro.js")) guion.onload = () => montarMetro(document.getElementById("metro"));
+    document.body.append(guion);
+  }
+}, { once: true });
+</script>
 </body>
 </html>
