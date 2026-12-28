@@ -6,11 +6,12 @@
 <title>Emanuel Robles Ayala | Analista de Datos y BI</title>
 <meta name="description" content="Portafolio de Emanuel Robles Ayala, Analista de Datos e Ingeniero en Computación. Intranet empresarial, Business Intelligence y forecast.">
 <link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="metro/metro.css">
 </head>
 <body>
 <header class="barra"><div class="ancho">
   <strong>Emanuel Robles Ayala</strong>
-  <nav aria-label="Secciones"><a href="#intranet">Intranet</a><a href="#sistemas">Sistemas</a><a href="#proyectos">Proyectos</a><a href="#experiencia">Experiencia</a><a href="#contacto">Contacto</a></nav>
+  <nav aria-label="Secciones"><a href="#intranet">Intranet</a><a href="#metro-cdmx">Metro</a><a href="#sistemas">Sistemas</a><a href="#proyectos">Proyectos</a><a href="#experiencia">Experiencia</a><a href="#contacto">Contacto</a></nav>
 </div></header>
 <main>
 <section class="portada ancho">
@@ -49,6 +50,14 @@
   </ul>
 </section>
 
+<section class="zona ancho" id="metro-cdmx">
+  <h2>¿Cuánta gente habrá en el Metro?</h2>
+  <p class="entrada">Pronóstico diario de las 12 líneas y 195 estaciones del Metro de la Ciudad de México, con datos abiertos del gobierno. Elige una línea, una estación y una fecha.</p>
+  <div id="metro"></div>
+  <p class="acciones mas"><a class="boton" href="metro/index.html">Ver análisis completo</a><a class="boton" href="https://github.com/ELRAE011/PrediccionMetro">Ver código</a></p>
+  <p class="nota">Datos: <a href="https://datos.cdmx.gob.mx/dataset/afluencia-diaria-del-metro-cdmx">Portal de Datos Abiertos de la CDMX</a>, CC BY 4.0. Sitio no oficial.</p>
+</section>
+
 <section class="zona ancho" id="sistemas">
   <h2>Implementación de software empresarial</h2>
   <p class="entrada">Participo desde TI en la puesta en marcha de los sistemas: requerimientos, preparación de datos, trato con proveedores y soporte.</p>
@@ -77,7 +86,6 @@
   <h2>Otros proyectos</h2>
   <ul class="lista">
     <li><strong><a href="ventas/index.html">Ventas y pronóstico</a></strong><span>Compara tres métodos de forecast y elige el de menor error. Python, pandas y SQL, con datos inventados. <a href="https://github.com/ELRAE011/ventas-pronostico">Ver código</a></span></li>
-    <li><strong><a href="https://github.com/ELRAE011/PrediccionMetro">Predicción de afluencia del Metro</a></strong><span>Regresión y visualización por línea con Python y scikit-learn. Proyecto en equipo.</span></li>
     <li><strong><a href="https://github.com/ELRAE011/Proyecto-Triggers">Auditoría con triggers</a></strong><span>Registro automático de cambios en una base de datos MariaDB. Proyecto en equipo.</span></li>
     <li><strong><a href="https://github.com/ELRAE011/Conexion-RFID-RC522-Con-RaspBerry-Pi-Pico-W-">Lector RFID</a></strong><span>Comunicación por sockets entre una Raspberry Pi Pico W con MicroPython y una aplicación en Java.</span></li>
   </ul>
@@ -104,5 +112,8 @@
 <script src="js/modulos.js"></script>
 <script src="js/demo.js"></script>
 <script src="js/red.js"></script>
+<script src="metro/datos.js"></script>
+<script src="metro/metro.js"></script>
+<script>montarMetro(document.getElementById("metro"));</script>
 </body>
 </html>

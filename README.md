@@ -13,3 +13,4 @@ Hecho con HTML, CSS y JavaScript, sin dependencias. Para verlo, abre `index.html
 | `js/red.js` | Diagrama de red de ejemplo |
 | `js/graficas.js` | Gráficas en SVG |
 | `ventas/` | Tablero de ventas y pronóstico |
+| `metro/` | Pronóstico de afluencia del Metro, copia de [PrediccionMetro](https://github.com/ELRAE011/PrediccionMetro) |

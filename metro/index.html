@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicción de afluencia del Metro CDMX</title>
+<meta name="description" content="Pronóstico diario de afluencia por línea y estación del Metro de la Ciudad de México, con datos abiertos.">
+<link rel="stylesheet" href="metro.css">
+<style>
+:root { color-scheme: light; --fondo: #f4f6f5; --sup: #fff; --tinta: #16211f; --tinta2: #52605d; --linea: #dde3e1; --acento: #0b5c57; --suave: #e3efec; --s1: #257de0; --s2: #f47230; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --fondo: #0e1413; --sup: #161e1c; --tinta: #ecf1ef; --tinta2: #a3b1ad; --linea: #2b3734; --acento: #6cc9bd; --suave: #1d2f2c; --s1: #338ced; --s2: #e76624; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font: 16px/1.55 "Inter", "Noto Sans", system-ui, sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 36px 20px 60px; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.12; letter-spacing: -.02em; margin: 14px 0 10px; }
+h2 { font-size: 1.4rem; margin: 44px 0 8px; }
+p { max-width: 70ch; }
+.entrada { color: var(--tinta2); margin: 0 0 24px; }
+a { color: var(--acento); }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.metodos { border-collapse: collapse; width: 100%; max-width: 560px; }
+.metodos th, .metodos td { text-align: left; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--linea); }
+.metodos .elegido { font-weight: 650; }
+footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--linea); color: var(--tinta2); font-size: .92rem; }
+</style>
+</head>
+<body><main>
+<a href="https://elrae011.github.io">Emanuel Robles Ayala</a>
+<h1>¿Cuánta gente habrá en el Metro?</h1>
+<p class="entrada">Pronóstico diario por línea y estación del Metro de la Ciudad de México, hecho con los datos abiertos del gobierno. <span id="corte"></span></p>
+<div id="metro"></div>
+<h2>Qué tan confiable es</h2>
+<p>Repetí el pronóstico en 10 periodos pasados de 90 días, usando solo la información que existía en cada momento, y lo comparé con lo que ocurrió. Este es el error promedio por línea:</p>
+<table class="metodos"><thead><tr><th>Método</th><th>Error</th></tr></thead><tbody id="metodos"></tbody></table>
+<p id="nota-estacion"></p>
+<h2>Cómo funciona</h2>
+<p>El modelo parte del promedio de las últimas 4 semanas y lo ajusta por día de la semana, festivos, vacaciones y época del año. Es una regresión Ridge de scikit-learn. El resultado de cada línea se reparte entre sus estaciones según su peso reciente.</p>
+<p>No conoce cierres, obras, conciertos ni manifestaciones. En días así el error puede ser mucho mayor.</p>
+<footer>Datos: <a href="https://datos.cdmx.gob.mx/dataset/afluencia-diaria-del-metro-cdmx">Afluencia diaria del Metro CDMX</a>, Portal de Datos Abiertos de la CDMX, licencia CC BY 4.0. Normalicé los nombres y calculé los pronósticos. Este sitio no es oficial del Metro. <a href="https://github.com/ELRAE011/PrediccionMetro">Ver código</a></footer>
+</main>
+<script src="datos.js"></script>
+<script src="metro.js"></script>
+<script>
+montarMetro(document.getElementById("metro"), { completo: true });
+document.getElementById("corte").textContent = `Datos reales hasta el ${texto(METRO.corte, { day: "numeric", month: "long", year: "numeric" })}.`;
+document.getElementById("nota-estacion").textContent = `Por estación el error sube a ${METRO.errorEstaciones} %, porque los números son más pequeños y cambian más.`;
+const mejor = Math.min(...Object.values(METRO.errores));
+document.getElementById("metodos").append(...Object.entries(METRO.errores).sort((a, b) => a[1] - b[1]).map(([n, v]) => nuevo("tr", v === mejor ? { class: "elegido" } : {}, nuevo("td", {}, n), nuevo("td", {}, `${v} %`))));
+</script>
+</body></html>

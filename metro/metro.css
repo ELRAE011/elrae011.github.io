@@ -1,0 +1,48 @@
+/* Usa los colores de la página que lo contiene: --sup, --tinta, --tinta2, --linea, --acento, --suave, --s1 y --s2 */
+.metro { background: var(--sup); border: 1px solid var(--linea); border-radius: 14px; padding: 20px; }
+.metro h3 { font-size: 1.25rem; margin: 20px 0 12px; }
+.metro h4 { font-size: 1rem; margin: 28px 0 10px; }
+.metro .lineas { display: flex; flex-wrap: wrap; gap: 8px; }
+.metro .lineas button { display: flex; align-items: center; gap: 7px; font: inherit; font-size: .9rem; color: var(--tinta); background: none; border: 1px solid var(--linea); border-radius: 8px; padding: 7px 11px; cursor: pointer; }
+.metro .lineas button:hover { border-color: var(--acento); }
+.metro .lineas button[aria-pressed=true] { background: var(--suave); border-color: var(--acento); font-weight: 600; }
+.metro .lineas i { width: 12px; height: 12px; border-radius: 3px; }
+.metro .filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 16px; }
+.metro select, .metro input { font: inherit; color: var(--tinta); background: var(--sup); border: 1px solid var(--tinta2); border-radius: 7px; padding: 7px 10px; max-width: 100%; }
+.metro select:disabled { opacity: .65; }
+.metro .resumen { display: grid; grid-template-columns: minmax(250px, 1.2fr) 2fr; gap: 14px 26px; align-items: center; margin-bottom: 20px; }
+.metro .dia { background: var(--suave); border-radius: 10px; padding: 14px 16px; }
+.metro .dia strong { display: block; font-size: 2rem; line-height: 1.2; letter-spacing: -.02em; }
+.metro .dia span, .metro .dia small { display: block; }
+.metro .dia small, .metro .datos span, .metro .datos small { color: var(--tinta2); font-size: .86rem; }
+.metro .datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; }
+.metro .datos span, .metro .datos small { display: block; }
+.metro .datos strong { display: block; font-size: 1.25rem; }
+.metro .datos strong::first-letter { text-transform: uppercase; }
+.metro .clave { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin: 0 0 6px; color: var(--tinta2); font-size: .86rem; }
+.metro .clave span { display: flex; align-items: center; gap: 7px; }
+.metro .clave i { flex: none; width: 16px; height: 3px; border-radius: 2px; }
+.metro .clave .rango { height: 12px; opacity: .22; }
+.metro svg { display: block; width: 100%; touch-action: pan-y; }
+.metro svg text { font-size: 12px; fill: var(--tinta2); }
+.metro polyline { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.metro .banda { fill: var(--s2); opacity: .2; }
+.metro .rejilla { stroke: var(--linea); }
+.metro .guia line { stroke: var(--tinta2); }
+.metro .guia circle { fill: var(--tinta); stroke: var(--sup); stroke-width: 2; }
+.metro .lectura, .metro .aviso { margin: 6px 0 0; color: var(--tinta2); font-size: .88rem; }
+.metro .dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 0 40px; }
+.metro .barras { list-style: none; margin: 0; padding: 0; }
+.metro .barras div, .metro .barras button { display: grid; grid-template-columns: 128px 1fr 78px; align-items: center; gap: 10px; width: 100%; padding: 5px 0; font: inherit; font-size: .88rem; color: inherit; text-align: left; background: none; border: 0; }
+.metro .barras button { cursor: pointer; }
+.metro .barras button:hover span:first-child { text-decoration: underline; }
+.metro .barras span:first-child::first-letter { text-transform: uppercase; }
+.metro .barras span:first-child { overflow-wrap: anywhere; line-height: 1.25; }
+.metro .barras b { display: block; height: 14px; border-radius: 0 4px 4px 0; background: var(--s1); }
+.metro .valor { text-align: right; color: var(--tinta2); font-variant-numeric: tabular-nums; }
+.metro details { margin-top: 26px; }
+.metro summary { cursor: pointer; font-weight: 600; }
+.metro .tabla-metro { max-height: 340px; overflow: auto; margin-top: 10px; }
+.metro table { border-collapse: collapse; width: 100%; font-size: .89rem; }
+.metro th, .metro td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--linea); }
+@media (max-width: 760px) { .metro { padding: 14px; } .metro .resumen { grid-template-columns: 1fr; } }
